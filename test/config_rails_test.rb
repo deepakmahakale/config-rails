@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "test_helper"
 
 class ConfigRailsTest < IntegrationTest
@@ -85,6 +87,21 @@ class ConfigRailsTest < IntegrationTest
     RUBY
 
     assert_equal %w[before after], boot(script)
+  end
+
+  def test_heroku_task_does_not_export_credentials
+    write "config/settings.local.yml", { "a" => "local" }.to_yaml
+    write_credentials(secret: "credentials")
+    # config's Heroku integration calls a bare `Rails.root`, which resolves to
+    # Config::Integrations::Rails; point it at the app so #vars can run.
+    script = <<~RUBY
+      Config::Integrations::Rails.define_singleton_method(:root) { ::Rails.root }
+      heroku = Config::Integrations::Heroku.new(nil)
+      heroku.define_singleton_method(:environment) { "test" }
+      [heroku.vars.strip, Config.use_rails_credentials]
+    RUBY
+
+    assert_equal ["Settings.a=local", true], boot(script)
   end
 
   def test_plain_load_files_is_untouched

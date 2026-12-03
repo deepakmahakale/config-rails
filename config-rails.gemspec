@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require_relative "lib/config/rails_credentials/version"
 
 Gem::Specification.new do |s|
