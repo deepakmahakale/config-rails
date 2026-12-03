@@ -59,7 +59,8 @@ class IntegrationTest < Minitest::Test
     RUBY
 
     env = { "RAILS_ENV" => rails_env, "SECRET_KEY_BASE_DUMMY" => "1",
-            "RAILS_MASTER_KEY" => nil, "BUNDLE_GEMFILE" => File.expand_path("../Gemfile", __dir__) }.merge(env)
+            "RAILS_MASTER_KEY" => nil,
+            "BUNDLE_GEMFILE" => File.expand_path(ENV.fetch("BUNDLE_GEMFILE", "Gemfile"), File.expand_path("..", __dir__)) }.merge(env)
     out, err, status = Open3.capture3(env, RbConfig.ruby, "-rbundler/setup", "-I", LIB, "boot.rb", chdir: @root)
     assert status.success?, "app failed to boot:\n#{err}"
     JSON.parse(out.lines.last)
