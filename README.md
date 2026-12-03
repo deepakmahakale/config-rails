@@ -1,5 +1,8 @@
 # config-rails
 
+[![Gem Version](https://badge.fury.io/rb/config-rails.svg)](https://badge.fury.io/rb/config-rails)
+[![CI](https://github.com/deepakmahakale/config-rails/actions/workflows/ci.yml/badge.svg)](https://github.com/deepakmahakale/config-rails/actions/workflows/ci.yml)
+
 Adds Rails encrypted credentials to the [config](https://github.com/rubyconfig/config) gem's `Settings`
 ([rubyconfig/config#68](https://github.com/rubyconfig/config/issues/68)).
 
