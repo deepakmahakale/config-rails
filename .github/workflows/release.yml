@@ -20,3 +20,6 @@ jobs:
           bundler-cache: true
       - run: bundle exec rake test
       - uses: rubygems/release-gem@v1
+        with:
+          # RubyGems.org account that owns the gem; only needed for the first push via a pending trusted publisher
+          owner: "107333"
