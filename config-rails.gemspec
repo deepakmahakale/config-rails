@@ -12,11 +12,18 @@ Gem::Specification.new do |s|
   s.homepage    = "https://github.com/deepakmahakale/config-rails"
   s.license     = "MIT"
 
-  s.files = Dir["lib/**/*.rb", "README.md", "LICENSE.txt"]
+  s.metadata = {
+    "source_code_uri" => s.homepage,
+    "changelog_uri" => "#{s.homepage}/blob/master/CHANGELOG.md",
+    "bug_tracker_uri" => "#{s.homepage}/issues",
+    "rubygems_mfa_required" => "true"
+  }
+
+  s.files = Dir["lib/**/*.rb", "README.md", "LICENSE.txt", "CHANGELOG.md"]
   s.require_paths = ["lib"]
 
   s.required_ruby_version = ">= 3.1"
 
   s.add_dependency "config", ">= 5.0", "< 6"
-  s.add_dependency "railties", ">= 7.0"
+  s.add_dependency "railties", ">= 7.1"
 end
